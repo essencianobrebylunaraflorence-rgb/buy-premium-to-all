@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunara Florence | Ateliê de Autoridade Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@100;200;300;400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #f8f6f2;
+            --text-dark: #1a1a1a;
+            --gold-accent: #b5a48b;
+            --glass-bg: rgba(255, 255, 255, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-blur: blur(25px);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, rgba(181, 164, 139, 0.05) 0%, transparent 80%);
+        }
+
+        h1, h2, h3, h4, .serif { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-style: normal !important; 
+        }
+
+        /* Abertura Cinemática do Ateliê (Preloader) */
+        #atelier-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .loader-line {
+            width: 1px;
+            height: 0;
+            background: var(--gold-accent);
+            animation: grow-line 1.5s forwards ease-in-out;
+        }
+
+        @keyframes grow-line { to { height: 60px; } }
+
+        /* Estética Glassmorphism (60% Cristalino) */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-5px);
+            border-color: var(--gold-accent);
+        }
+
+        /* Cabeçalho Luxuoso Unificado */
+        header {
+            background: rgba(248, 246, 242, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* Tipografia Reduzida e Refinada (Sem itálicos) */
+        .nav-label {
+            font-size: 8px;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            opacity: 0.4;
+        }
+
+        .main-title { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; }
+        .section-title { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+        .body-text { font-size: 13px; line-height: 1.7; font-weight: 300; }
+        .console-text { font-family: monospace; font-size: 10px; color: #666; }
+
+        /* Modal de Cristal */
+        .modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.6s ease;
+            background: rgba(26, 26, 26, 0.05);
+            backdrop-filter: blur(8px);
+        }
+        .modal.active { opacity: 1; pointer-events: auto; }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 1.2s ease-out;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .console-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 10px;
+            background: var(--gold-accent);
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        ::-webkit-scrollbar { width: 2px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-accent); }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="selection:bg-stone-200">
+
+    <!-- Abertura do Ateliê -->
+    <div id="atelier-loader">
+        <div class="text-center">
+            <h2 class="nav-label mb-8 animate-pulse">Ateliê de Engenharia Digital</h2>
+            <div class="loader-line mx-auto mb-8"></div>
+            <h1 class="serif text-2xl tracking-[0.2em] font-light opacity-0 transition-opacity duration-1000" id="loader-brand">
+                LUNARA FLORENCE
+            </h1>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Luxuoso -->
+    <header class="fixed top-0 w-full z-50 py-6 px-10 flex justify-between items-center">
+        <div class="serif tracking-[0.3em] text-[11px] font-medium text-stone-800">
+            LUNARA FLORENCE
+        </div>
+        <div class="hidden md:flex gap-12 nav-label font-semibold">
+            <span class="cursor-pointer hover:opacity-100 transition-opacity">Intelecto</span>
+            <span class="cursor-pointer hover:opacity-100 transition-opacity">Engenharia</span>
+            <span class="cursor-pointer hover:opacity-100 transition-opacity">Políticas</span>
+        </div>
+        <div class="nav-label font-bold text-stone-400">2026</div>
+    </header>
+
+    <main class="pt-32">
+        
+        <!-- Hero Section -->
+        <section class="min-h-[80vh] flex flex-col justify-center items-center text-center px-6 relative mb-20">
+            <div class="fade-in" id="hero-content">
+                <h2 class="nav-label mb-6">Ecossistema de Autoridade</h2>
+                <h1 class="main-title serif font-light tracking-tighter mb-10 text-stone-800 uppercase">
+                    Lapidando o seu Legado
+                </h1>
+                <div class="w-16 h-[1px] bg-stone-300 mx-auto mb-10"></div>
+                <p class="body-text max-w-xl mx-auto opacity-70 serif px-4">
+                    "A transição do intelecto para a autoridade digital suprema através de engenharia personalizada."
+                </p>
+                <!-- Presença Global -->
+                <p class="nav-label mt-8 gold-accent">Sem limitações geográficas — Autoridade global para todos</p>
+            </div>
+            <div class="absolute bottom-0 animate-bounce opacity-20">
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </div>
+        </section>
+
+        <div class="max-w-5xl mx-auto px-6">
+
+            <!-- 01. Seleção de Público -->
+            <section class="py-24 fade-in">
+                <span class="nav-label block mb-10 text-center">01. Perfil de Seleção</span>
+                <h2 class="section-title text-center serif mb-20">Para quem desenhamos</h2>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <button onclick="openModal('m-estr')" class="glass-card p-10 text-center group">
+                        <i data-lucide="target" class="w-4 h-4 mx-auto mb-6 opacity-30 group-hover:gold-accent group-hover:opacity-100 transition-all"></i>
+                        <h3 class="text-lg serif mb-4 uppercase tracking-tighter">Estrategistas</h3>
+                        <span class="text-[7px] uppercase tracking-widest opacity-40">Ver Detalhes</span>
+                    </button>
+                    <button onclick="openModal('m-prem')" class="glass-card p-10 text-center group">
+                        <i data-lucide="award" class="w-4 h-4 mx-auto mb-6 opacity-30 group-hover:gold-accent group-hover:opacity-100 transition-all"></i>
+                        <h3 class="text-lg serif mb-4 uppercase tracking-tighter">Mercado Premium</h3>
+                        <span class="text-[7px] uppercase tracking-widest opacity-40">Ver Detalhes</span>
+                    </button>
+                    <button onclick="openModal('m-esc')" class="glass-card p-10 text-center group">
+                        <i data-lucide="trending-up" class="w-4 h-4 mx-auto mb-6 opacity-30 group-hover:gold-accent group-hover:opacity-100 transition-all"></i>
+                        <h3 class="text-lg serif mb-4 uppercase tracking-tighter">Escala Orgânica</h3>
+                        <span class="text-[7px] uppercase tracking-widest opacity-40">Ver Detalhes</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 02. Engenharia (Consola Visual) -->
+            <section class="py-24 fade-in">
+                <div class="grid md:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <span class="nav-label block mb-8">02. Produto Intelectual</span>
+                        <h2 class="section-title serif leading-tight mb-8">Engenharia Digital</h2>
+                        <p class="body-text opacity-70 mb-10">
+                            Não utilizamos ferramentas de arrastar e soltar. Construímos o seu ecossistema via programação pura. Cobramos pelo intelecto, pela criatividade e pela interatividade que converte visitantes em admiradores do seu legado.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 glass-panel text-[7px] uppercase tracking-widest">HTML5</span>
+                            <span class="px-3 py-1.5 glass-panel text-[7px] uppercase tracking-widest">SEO Profundo</span>
+                            <span class="px-3 py-1.5 glass-panel text-[7px] uppercase tracking-widest">IA Realista</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-8 min-h-[280px] flex flex-col justify-center relative overflow-hidden group">
+                        <div class="console-text space-y-1">
+                            <p>> inicializar_sistema_lunara()</p>
+                            <p>> carregando_estética_luxo...</p>
+                            <p class="text-stone-400 font-semibold">> performance: 100/100</p>
+                            <p class="text-stone-400 font-semibold">> seo_index: optimizado</p>
+                            <p>> status: LEGADO_DISPONÍVEL</p>
+                            <p class="text-stone-800 mt-4 uppercase tracking-tighter">Aguardando ativação estratégica<span class="console-cursor"></span></p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <i data-lucide="binary" class="w-10 h-10"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03. Políticas & Pagamentos (Liquidação Premium) -->
+            <section class="py-24 fade-in">
+                <div class="glass-panel p-12 md:p-24 text-center relative overflow-hidden">
+                    <span class="nav-label block mb-8">03. Inversão de Risco & Liquidação</span>
+                    <h2 class="section-title serif mb-10 text-stone-800">Política de Demonstração</h2>
+                    <div class="max-w-xl mx-auto space-y-8 body-text opacity-75">
+                        <p>
+                            Acreditamos no nosso intelecto. Receba uma demonstração viva da sua nova arquitetura. Você terá <strong>24 horas</strong> para validar a experiência a partir de qualquer parte do mundo.
+                        </p>
+                        <p class="text-[10px] opacity-60 border-t border-stone-200 pt-8 mb-12">
+                            Prorrogação de 24h: 10% do valor total do projeto (Reembolsáveis no fecho do projeto). Valorizamos o tempo dedicado à sua estratégia.
+                        </p>
+                    </div>
+
+                    <!-- Métodos de Pagamento Premium em Linha Única -->
+                    <div class="mt-16">
+                        <p class="nav-label mb-10 opacity-50 font-medium">Sistemas de Liquidação — Solicitar Dados via WhatsApp</p>
+                        <div class="flex flex-row justify-center items-center gap-6 md:gap-12 overflow-x-auto pb-4 px-4 scrollbar-hide">
+                            <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20validar%20a%20minha%20demonstração.%20Por%20favor,%20envie%20os%20dados%20para%20pagamento%20via%20MB%20Way." 
+                               target="_blank" class="flex flex-col items-center gap-3 group opacity-40 hover:opacity-100 transition-all min-w-[50px]">
+                                <i data-lucide="smartphone" class="w-4 h-4 gold-accent" stroke-width="1"></i>
+                                <span class="text-[6px] uppercase tracking-widest font-bold">MB Way</span>
+                            </a>
+                            <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20validar%20a%20minha%20demonstração.%20Por%20favor,%20envie%20o%20IBAN%20para%20transferência%20bancária." 
+                               target="_blank" class="flex flex-col items-center gap-3 group opacity-40 hover:opacity-100 transition-all min-w-[50px]">
+                                <i data-lucide="landmark" class="w-4 h-4 gold-accent" stroke-width="1"></i>
+                                <span class="text-[6px] uppercase tracking-widest font-bold">IBAN</span>
+                            </a>
+                            <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20validar%20a%20minha%20demonstração.%20Por%20favor,%20envie%20o%20link%20para%20pagamento%20via%20Cartão%20de%20Crédito." 
+                               target="_blank" class="flex flex-col items-center gap-3 group opacity-40 hover:opacity-100 transition-all min-w-[50px]">
+                                <i data-lucide="credit-card" class="w-4 h-4 gold-accent" stroke-width="1"></i>
+                                <span class="text-[6px] uppercase tracking-widest font-bold">Cartão</span>
+                            </a>
+                            <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20validar%20a%20minha%20demonstração.%20Por%20favor,%20envie%20o%20link%20para%20pagamento%20via%20Stripe." 
+                               target="_blank" class="flex flex-col items-center gap-3 group opacity-40 hover:opacity-100 transition-all min-w-[50px]">
+                                <i data-lucide="layers-2" class="w-4 h-4 gold-accent" stroke-width="1"></i>
+                                <span class="text-[6px] uppercase tracking-widest font-bold">Stripe</span>
+                            </a>
+                            <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20validar%20a%20minha%20demonstração.%20Por%20favor,%20envie%20o%20link%20para%20pagamento%20via%20PayPal." 
+                               target="_blank" class="flex flex-col items-center gap-3 group opacity-40 hover:opacity-100 transition-all min-w-[50px]">
+                                <i data-lucide="wallet-2" class="w-4 h-4 gold-accent" stroke-width="1"></i>
+                                <span class="text-[6px] uppercase tracking-widest font-bold">PayPal</span>
+                            </a>
+                            <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20validar%20a%20minha%20demonstração.%20Por%20favor,%20envie%20o%20endereço%20da%20carteira%20para%20pagamento%20em%20Crypto." 
+                               target="_blank" class="flex flex-col items-center gap-3 group opacity-40 hover:opacity-100 transition-all min-w-[50px]">
+                                <i data-lucide="bitcoin" class="w-4 h-4 gold-accent" stroke-width="1"></i>
+                                <span class="text-[6px] uppercase tracking-widest font-bold">Crypto</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusão & Redes Sociais -->
+            <section class="py-32 text-center fade-in">
+                <h2 class="section-title serif mb-12">O seu legado merece um ateliê.</h2>
+                <p class="body-text max-w-3xl mx-auto opacity-70 mb-20 px-6 serif">
+                    "Na Lunara Florence, você não está a comprar um código, está a comprar tempo e reputação. Poderá solicitar este serviço premium a partir de qualquer parte do mundo."
+                </p>
+                <div class="flex flex-col items-center gap-10">
+                    <!-- Botão WhatsApp Principal -->
+                    <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20ativar%20a%20demonstração%20do%20meu%20Ateliê%20Digital%20e%20lapidar%20a%20minha%20autoridade." 
+                       target="_blank" 
+                       class="px-16 py-5 border border-stone-800 text-[8px] uppercase tracking-[0.6em] hover:bg-stone-900 hover:text-white transition-all duration-1000 glass-card inline-block">
+                        Aceder ao Ateliê
+                    </a>
+                    <div class="flex gap-10 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
+                        <a href="https://www.instagram.com/lunaraflorenceoficial?igsh=MWt3enJuNDZhcTZ1eg==" target="_blank" class="hover:gold-accent">
+                            <i data-lucide="instagram" class="w-4 h-4 cursor-pointer" title="Instagram"></i>
+                        </a>
+                        <a href="https://wa.me/351934344924?text=Olá,%20Lunara.%20Desejo%20ativar%20a%20demonstração%20do%20meu%20Ateliê%20Digital%20e%20lapidar%20a%20minha%20autoridade." 
+                           target="_blank" class="hover:gold-accent">
+                            <i data-lucide="message-circle" class="w-4 h-4 cursor-pointer" title="WhatsApp"></i>
+                        </a>
+                        <a href="https://open.spotify.com/show/5FxvFeXLGXEA8eppujVEcb" target="_blank" class="hover:gold-accent">
+                            <i data-lucide="podcast" class="w-4 h-4 cursor-pointer" title="Podcast"></i>
+                        </a>
+                        <a href="https://share.google/lv9NZp5mlfB4nDqVu" target="_blank" class="hover:gold-accent">
+                            <i data-lucide="store" class="w-4 h-4 cursor-pointer" title="Google Business"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- MODAIS DE CRISTAL -->
+    
+    <div id="m-estr" class="modal fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div class="glass-panel max-w-lg w-full p-12 relative border border-white/50 shadow-2xl">
+            <button onclick="closeModal('m-estr')" class="absolute top-6 right-6 opacity-30 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 class="text-2xl serif mb-6 gold-accent uppercase tracking-tight">Estrategistas</h3>
+            <div class="body-text opacity-75 space-y-4">
+                <p>Para quem vende capital intelectual. Criamos uma imagem digital tão robusta quanto a sua entrega estratégica.</p>
+                <p>O foco é a <strong>autoridade imediata</strong>: o seu preço é validado antes da primeira reunião direta.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="m-prem" class="modal fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div class="glass-panel max-w-lg w-full p-12 relative border border-white/50 shadow-2xl">
+            <button onclick="closeModal('m-prem')" class="absolute top-6 right-6 opacity-30 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 class="text-2xl serif mb-6 gold-accent uppercase tracking-tight">Mercado Premium</h3>
+            <div class="body-text opacity-75 space-y-4">
+                <p>Arquitetura, Advocacia e Saúde de Elite. Onde o detalhe é o produto. Moldura sensorial que comunica luxo e competência.</p>
+                <p>A interatividade serve como <strong>filtro de qualificação</strong> para converter o público disposto ao alto investimento.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="m-esc" class="modal fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div class="glass-panel max-w-lg w-full p-12 relative border border-white/50 shadow-2xl">
+            <button onclick="closeModal('m-esc')" class="absolute top-6 right-6 opacity-30 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 class="text-2xl serif mb-6 gold-accent uppercase tracking-tight">Escala Orgânica</h3>
+            <div class="body-text opacity-75 space-y-4">
+                <p>Independência de anúncios. O SEO é a fundação, não um extra. Construímos autoridade para tráfego crescente e sustentável.</p>
+                <p>Transformamos a sua presença online num <strong>ativo digital próprio</strong> que valoriza o seu património de marca.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="p-16 text-center border-t border-stone-200 opacity-20 text-[7px] tracking-[0.5em] uppercase font-bold">
+        © 2026 Lunara Florence | Engenharia de Intelecto
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Abertura Cinemática do Ateliê
+        window.onload = () => {
+            const loader = document.getElementById('atelier-loader');
+            const brand = document.getElementById('loader-brand');
+            
+            setTimeout(() => { if(brand) brand.style.opacity = '1'; }, 500);
+            
+            setTimeout(() => {
+                if(loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        const hero = document.getElementById('hero-content');
+                        if(hero) hero.classList.add('visible');
+                    }, 1500);
+                }
+            }, 2500);
+        };
+
+        // Modais
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if(m) {
+                m.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if(m) {
+                m.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Scroll Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
+
